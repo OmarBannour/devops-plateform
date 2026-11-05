@@ -17,7 +17,7 @@ jobs:
         branchSources {
           git {
             id('jobs-platform')
-            remote('${REPO_URL:-https://github.com/your-org/devops-platform.git}')
+            remote('https://github.com/khalilmhiri64/devops-plateform.git')
           }
         }
         factory { workflowBranchProjectFactory { scriptPath('Jenkinsfile') } }

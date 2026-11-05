@@ -14,3 +14,4 @@ credentials-binding
 kubernetes-cli
 job-dsl
 blueocean
+ws-cleanup

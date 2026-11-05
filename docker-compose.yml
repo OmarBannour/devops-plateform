@@ -41,7 +41,7 @@ services:
       APP_VERSION: ${VERSION:-dev}
       DATABASE_URL: postgresql://${POSTGRES_USER:-jobs}:${POSTGRES_PASSWORD:-jobs-local-only}@postgres:5432/${POSTGRES_DB:-jobs}
       REDIS_URL: redis://redis:6379/0
-    ports: ["8000:8000"]
+    ports: ["8001:8000"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -68,7 +68,7 @@ services:
     environment:
       API_UPSTREAM: http://api:8000
       DNS_RESOLVER: 127.0.0.11
-    ports: ["8080:8080"]
+    ports: ["3080:8080"]
     depends_on:
       api: { condition: service_healthy }
     networks: { app: { ipv4_address: 172.28.1.10 } }
