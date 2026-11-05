@@ -47,9 +47,9 @@ pipeline {
             sh '''
               for env in staging production; do
                 kustomize build k8s/overlays/$env > reports/$env.yaml
-                conftest test reports/$env.yaml -p security/opa/policies --all-namespaces
+                docker run --rm -v "$PWD:/project" -w /project ghcr.io/open-policy-agent/conftest:v0.56.0 test reports/$env.yaml -p security/opa/policies --all-namespaces
               done
-              conftest verify -p security/opa/policies
+              docker run --rm -v "$PWD:/project" -w /project ghcr.io/open-policy-agent/conftest:v0.56.0 verify -p security/opa/policies
             '''
           }
         }
@@ -61,7 +61,7 @@ pipeline {
           }
         }
         stage('Secret scan') {
-          steps { sh 'trivy fs --config $TRIVY_CONFIG --scanners secret --exit-code 1 .' }
+          steps { sh 'docker run --rm -v "$PWD:/project" -w /project aquasec/trivy:0.58.1 fs --config /project/$TRIVY_CONFIG --scanners secret --exit-code 1 /project' }
         }
       }
     }
