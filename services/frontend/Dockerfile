@@ -1,4 +1,8 @@
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
+USER root
+# Pull in security patches released after the base image was built
+RUN apk upgrade --no-cache
+USER 101
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="jobs-frontend" org.opencontainers.image.version=$VERSION
 # API_UPSTREAM / DNS_RESOLVER are substituted by the official image's envsubst entrypoint.
