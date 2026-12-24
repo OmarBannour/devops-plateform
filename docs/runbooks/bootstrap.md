@@ -9,7 +9,7 @@
 ```bash
 # 1. Local stack only (no Kubernetes needed)
 cp .env.example .env
-make up                 # http://localhost:8080
+make up                 # http://localhost:3080
 make up-full            # + Grafana :3000, Prometheus :9090, Vault :8200, Jenkins :8081
 
 # 2. Kubernetes platform

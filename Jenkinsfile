@@ -55,9 +55,9 @@ pipeline {
         }
         stage('Terraform validate') {
           steps {
-            sh 'docker run --rm -v "$PWD/terraform:/tf" -w /tf hashicorp/terraform:1.10 fmt -check -recursive'
-            sh 'docker run --rm -v "$PWD/terraform:/tf" -w /tf hashicorp/terraform:1.10 init -backend=false -input=false'
-            sh 'docker run --rm -v "$PWD/terraform:/tf" -w /tf hashicorp/terraform:1.10 validate'
+            sh 'docker run --rm -v "$PWD:/p" -w /p/terraform hashicorp/terraform:1.10 fmt -check -recursive'
+            sh 'docker run --rm -v "$PWD:/p" -w /p/terraform hashicorp/terraform:1.10 init -backend=false -input=false'
+            sh 'docker run --rm -v "$PWD:/p" -w /p/terraform hashicorp/terraform:1.10 validate'
           }
         }
         stage('Secret scan') {

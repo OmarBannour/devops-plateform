@@ -2,7 +2,7 @@
 # Post-deployment smoke test: health, version, and one job end-to-end.
 #   scripts/smoke-test.sh http://staging.jobs.localtest.me
 set -euo pipefail
-BASE="${1:-http://localhost:8080}"
+BASE="${1:-http://localhost:3080}"
 TIMEOUT="${SMOKE_TIMEOUT:-60}"
 pass() { printf '  \033[32m✔\033[0m %s\n' "$*"; }
 fail() { printf '  \033[31m✘\033[0m %s\n' "$*"; exit 1; }

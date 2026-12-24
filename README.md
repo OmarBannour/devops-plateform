@@ -42,7 +42,7 @@ Lifecycle: `queued → processing → completed | failed`.
 ## Quick start
 
 ```bash
-make up                         # app at http://localhost:8080, API docs at http://localhost:8000/docs
+make up                         # app at http://localhost:3080, API docs at http://localhost:8001/docs
 make venv unit                  # unit tests (no Docker)
 make integration e2e perf       # integration, Selenium Grid E2E, k6 smoke against the real stack
 make up-full                    # + Grafana :3000 (admin/admin), Prometheus :9090, Loki, Vault :8200, Jenkins :8081

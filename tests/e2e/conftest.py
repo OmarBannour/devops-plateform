@@ -9,8 +9,12 @@ SELENIUM_URL = os.getenv("SELENIUM_URL", "http://localhost:4444/wd/hub")
 
 def _options(browser: str):
     opts = webdriver.FirefoxOptions() if browser == "firefox" else webdriver.ChromeOptions()
-    opts.add_argument("--headless")
+    if os.getenv("HEADLESS", "true").lower() != "false":  # HEADLESS=false lets you watch via noVNC :7900
+        opts.add_argument("--headless")
     opts.add_argument("--window-size=1280,900")
+    if browser != "firefox":
+        opts.add_argument("--no-sandbox")  # required for Chrome in a container
+        opts.add_argument("--disable-dev-shm-usage")
     return opts
 
 

@@ -55,7 +55,7 @@ policy: ## OPA/conftest checks on rendered manifests + policy unit tests
 test: lint unit policy ## Everything that runs without a cluster
 
 smoke: ## Smoke test a deployed environment (URL=...)
-	scripts/smoke-test.sh $${URL:-http://localhost:8080}
+	scripts/smoke-test.sh $${URL:-http://localhost:3080}
 
 # ---------------------------------------------------------------- kubernetes
 k8s-render: ## Render staging and production manifests to ./reports

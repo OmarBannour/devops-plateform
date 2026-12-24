@@ -1,9 +1,21 @@
 """Page Object for the Jobs Platform home page."""
+import os
+import time
+
 from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
+
+
+# SLOW_MO=<seconds> pauses between UI actions so a live demo is easy to follow (default: no delay).
+SLOW_MO = float(os.getenv("SLOW_MO", "0"))
+
+
+def _pause() -> None:
+    if SLOW_MO:
+        time.sleep(SLOW_MO)
 
 
 def _tid(value: str):
@@ -29,14 +41,18 @@ class HomePage:
     def open(self) -> "HomePage":
         self.driver.get(self.base_url)
         self.wait.until(lambda d: d.find_element(*self.VERSION).text not in ("", "…"))
+        _pause()
         return self
 
     def submit_job(self, job_type: str, value: str) -> None:
         Select(self.driver.find_element(*self.JOB_TYPE)).select_by_value(job_type)
+        _pause()
         field = self.driver.find_element(*self.JOB_INPUT)
         field.clear()
         field.send_keys(value)
+        _pause()
         self.driver.find_element(*self.SUBMIT).click()
+        _pause()
 
     def latest_row(self):
         return self.wait.until(EC.presence_of_element_located(self.ROWS))
@@ -51,10 +67,13 @@ class HomePage:
             if expected_input is not None and cells[1] != expected_input:
                 return False
             return cells if cells[2] == status else False
-        return self.wait.until(_check)
+        cells = self.wait.until(_check)
+        _pause()
+        return cells
 
     def form_error(self) -> str:
         el = self.wait.until(EC.visibility_of_element_located(self.FORM_ERROR))
+        _pause()
         return el.text
 
     def version_text(self) -> str:
