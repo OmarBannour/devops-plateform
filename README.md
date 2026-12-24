@@ -95,6 +95,7 @@ docs/                  architecture, network addressing plan, testing strategy, 
 - [Testing strategy](docs/testing-strategy.md): test pyramid, quality gates, practices
 - [Deployment strategies](docs/deployment-strategies.md): rolling, canary, blue-green, and why each
 - [Runbooks](docs/runbooks/README.md): alerts, rollback, release, bootstrap
+- [Demo runbook](docs/demo-runbook.md): the 15-minute live demo, step by step
 
 ## Quality gates (summary)
 
