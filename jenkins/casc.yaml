@@ -1,7 +1,6 @@
 jenkins:
   systemMessage: "Jobs Platform CI. Configured by JCasC, do not edit in the UI."
   numExecutors: 2
-  workspaceDir: "/c/jenkins-ws/${ITEM_FULL_NAME}"
   securityRealm:
     local:
       allowsSignup: false

@@ -109,9 +109,9 @@ pipeline {
       steps {
         script {
           ['api', 'worker', 'frontend'].each { svc ->
-            sh "trivy image --config $TRIVY_CONFIG --ignorefile tests/security/.trivyignore --format template --template '@/usr/local/share/trivy/templates/junit.tpl' -o reports/trivy-${svc}.xml $REGISTRY/jobs-${svc}:$VERSION || true"
+            sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache -v \"\$PWD:/project\" -w /project aquasec/trivy:0.58.1 image --config $TRIVY_CONFIG --ignorefile tests/security/.trivyignore --format template --template '@/contrib/junit.tpl' -o reports/trivy-${svc}.xml $REGISTRY/jobs-${svc}:$VERSION || true"
             // second run is the actual gate (table output in the log)
-            sh "trivy image --config $TRIVY_CONFIG --ignorefile tests/security/.trivyignore $REGISTRY/jobs-${svc}:$VERSION"
+            sh "docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache -v \"\$PWD:/project\" -w /project aquasec/trivy:0.58.1 image --config $TRIVY_CONFIG --ignorefile tests/security/.trivyignore $REGISTRY/jobs-${svc}:$VERSION"
           }
         }
       }

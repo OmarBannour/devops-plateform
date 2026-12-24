@@ -137,7 +137,7 @@ services:
     user: root   # needs the docker socket to build images
     environment:
       CASC_JENKINS_CONFIG: /usr/share/jenkins/casc.yaml
-      JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false -Djenkins.model.Jenkins.workspacesDir=/c/jenkins-ws/$${ITEM_FULL_NAME}
     volumes:
       - jenkinsdata:/var/jenkins_home
       # Workspace shared at an identical path so sibling containers (docker run -v "$PWD:..", compose binds)

@@ -1,9 +1,9 @@
-FROM jenkins/jenkins:2.516.3-lts-jdk17
+FROM jenkins/jenkins:2.541.3-lts-jdk17
 USER root
 # Install essential tools: Docker CLI, kubectl, kustomize
 # Note: trivy and conftest run as Docker containers in the pipeline
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    docker.io \
+    docker-cli \
     curl \
     jq \
     python3 \
@@ -22,6 +22,12 @@ RUN curl -fsSL https://github.com/kubernetes-sigs/kustomize/releases/download/ku
  && tar xzf /tmp/kustomize.tar.gz -C /usr/local/bin \
  && chmod +x /usr/local/bin/kustomize \
  && rm /tmp/kustomize.tar.gz
+# Install docker compose v2 plugin (the pipeline runs `docker compose`)
+RUN mkdir -p /usr/local/lib/docker/cli-plugins \
+ && curl -fsSL https://github.com/docker/compose/releases/download/v2.32.1/docker-compose-linux-x86_64 \
+    -o /usr/local/lib/docker/cli-plugins/docker-compose \
+ && chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+
 COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 COPY casc.yaml /usr/share/jenkins/casc.yaml
