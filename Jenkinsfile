@@ -137,7 +137,7 @@ pipeline {
             stage('DAST (OWASP ZAP)') {
               steps {
                 sh '''
-                  docker run --rm --network ci-${BUILD_NUMBER}_app -v "$PWD/tests/security:/zap/wrk:rw" \
+                  docker run --rm -u root --network ci-${BUILD_NUMBER}_app -v "$PWD/tests/security:/zap/wrk:rw" \
                     ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://frontend:8080 \
                     -c zap-rules.tsv -r zap-report.html -I
                   mv tests/security/zap-report.html reports/ || true
