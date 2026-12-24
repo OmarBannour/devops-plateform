@@ -24,4 +24,4 @@ RUN curl -fsSL https://github.com/kubernetes-sigs/kustomize/releases/download/ku
  && rm /tmp/kustomize.tar.gz
 COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
-COPY casc.yaml /var/jenkins_home/casc.yaml
+COPY casc.yaml /usr/share/jenkins/casc.yaml

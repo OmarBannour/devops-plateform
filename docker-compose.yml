@@ -136,10 +136,13 @@ services:
     image: jobs/jenkins:local
     user: root   # needs the docker socket to build images
     environment:
-      CASC_JENKINS_CONFIG: /var/jenkins_home/casc.yaml
+      CASC_JENKINS_CONFIG: /usr/share/jenkins/casc.yaml
       JAVA_OPTS: -Djenkins.install.runSetupWizard=false
     volumes:
       - jenkinsdata:/var/jenkins_home
+      # Workspace shared at an identical path so sibling containers (docker run -v "$PWD:..", compose binds)
+      # started through the Docker socket see the same files. Set JENKINS_WS_HOST=C:/jenkins-ws on Windows.
+      - ${JENKINS_WS_HOST:-/c/jenkins-ws}:/c/jenkins-ws
       - /var/run/docker.sock:/var/run/docker.sock
       - ${HOME}/.kube:/root/.kube:ro
     ports: ["8081:8080", "50000:50000"]
